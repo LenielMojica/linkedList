@@ -119,6 +119,27 @@ newNode.value = value;
 
   }
 }
+removeAt(index){
+if(this.at(index)===undefined) {
+    
+throw new RangeError("Out of range")
+
+}
+let current=this.nodes
+for (let i=0;i<this.size();i++){
+if (
+  this.findIndex(current.value) === index - 1 &&
+  this.findIndex(current.value)!=0
+) {
+  current.nextNode = current.nextNode.nextNode;
+  return;
+}
+else if (this.findIndex(current.value) == 0){
+this.pop()
+} 
+current = current.nextNode;
+}
+}
 }
 
 
